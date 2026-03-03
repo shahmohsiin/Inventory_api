@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Inventory Stock Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Tailwind CSS via CDN for quick modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="app.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+        <header class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h1 class="text-2xl font-semibold tracking-tight">Inventory Stock Manager</h1>
+                
+            </div>
+           
+        </header>
+
+        <main class="grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <!-- Left column: forms -->
+            <section class="space-y-4">
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur">
+                    <div class="border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <h2 class="text-sm font-semibold tracking-wide text-slate-100 uppercase">Product</h2>
+                            <p class="text-xs text-slate-400">Create a new product with an initial stock.</p>
+                        </div>
+                    </div>
+                    <form id="createProductForm" class="px-4 py-4 space-y-3">
+                        <div class="grid gap-3 sm:grid-cols-2">
+                            <div class="space-y-1">
+                                <label for="name" class="text-xs font-medium text-slate-300">Name</label>
+                                <input id="name" name="name" type="text" required
+                                       class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                            </div>
+                            <div class="space-y-1">
+                                <label for="sku" class="text-xs font-medium text-slate-300">SKU</label>
+                                <input id="sku" name="sku" type="text" required
+                                       class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label for="initial_stock" class="text-xs font-medium text-slate-300">Initial stock</label>
+                            <input id="initial_stock" name="initial_stock" type="number" min="0" value="0"
+                                   class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                        </div>
+                        <button type="submit"
+                                class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-50">
+                            Create product
+                        </button>
+                    </form>
+                </div>
+
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur">
+                    <div class="border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <h2 class="text-sm font-semibold tracking-wide text-slate-100 uppercase">Stock</h2>
+                            <p class="text-xs text-slate-400">Add or deduct stock for an existing product.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 py-4 space-y-4">
+                        <form id="addStockForm" class="space-y-3">
+                            <div class="grid gap-3 sm:grid-cols-[2fr,1fr]">
+                                <div class="space-y-1">
+                                    <label for="stock_sku" class="text-xs font-medium text-slate-300">SKU</label>
+                                    <input id="stock_sku" name="sku" type="text" required
+                                           class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                                </div>
+                                <div class="space-y-1">
+                                    <label for="stock_quantity" class="text-xs font-medium text-slate-300">Quantity</label>
+                                    <input id="stock_quantity" name="quantity" type="number" min="1" value="1"
+                                           class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <button type="submit" data-action="add"
+                                        class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+                                    Add stock
+                                </button>
+                                <button type="submit" data-action="deduct"
+                                        class="inline-flex items-center justify-center rounded-lg bg-rose-500 px-4 py-2 text-sm font-semibold text-slate-50 shadow-sm hover:bg-rose-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+                                    Deduct stock
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right column: status + low stock -->
+            <section class="space-y-4">
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur p-4 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold tracking-wide text-slate-300 uppercase">API Response</span>
+                        <button id="clearLogBtn"
+                                class="text-xs text-slate-400 hover:text-slate-200 underline underline-offset-2">
+                            Clear
+                        </button>
+                    </div>
+                    <pre id="log"
+                         class="mt-1 max-h-56 overflow-auto rounded-lg bg-slate-950/60 p-3 text-xs text-slate-300 border border-slate-800"></pre>
+                </div>
+
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur">
+                    <div class="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+                        <div>
+                            <h2 class="text-sm font-semibold tracking-wide text-slate-100 uppercase">
+                                Low-stock report
+                            </h2>
+                            <p class="text-xs text-slate-400">
+                                Products below the selected threshold.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label for="threshold" class="text-xs text-slate-400">Threshold</label>
+                            <input id="threshold" type="number" min="0" value="10"
+                                   class="w-16 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                            <button id="refreshReportBtn"
+                                    class="inline-flex items-center justify-center rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-100 hover:bg-slate-700">
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="px-4 py-3">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full text-xs text-left text-slate-300">
+                                <thead class="border-b border-slate-800 text-slate-400">
+                                    <tr>
+                                        <th class="py-2 pr-4 font-medium">SKU</th>
+                                        <th class="py-2 pr-4 font-medium">Name</th>
+                                        <th class="py-2 pr-4 font-medium text-right">Stock</th>
+                                        <th class="py-2 pr-0 font-medium">Created</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lowStockTable" class="divide-y divide-slate-800 text-slate-200">
+                                    <tr>
+                                        <td colspan="4" class="py-4 text-center text-slate-500 text-xs">
+                                            No data yet. Click <span class="font-medium">Refresh</span> to load.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

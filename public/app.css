@@ -1,0 +1,21 @@
+/* Small custom tweaks on top of Tailwind */
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    margin: 0;
+}
+
+input::placeholder {
+    opacity: 0.6;
+}
+
+pre#log {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
